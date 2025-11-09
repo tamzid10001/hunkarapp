@@ -1,66 +1,56 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, SafeAreaView } from 'react-native';
+import { View, Text, SafeAreaView, ScrollView } from 'react-native';
+import { Button, SelectionCard, Header, ProgressBar, HeadingXL } from '../components';
 
 const frequencies = [
   {
     freq: '2-3 times/week',
     desc: 'For casual improvement',
-    icon: 'directions_run',
+    icon: '🏃',
   },
   {
     freq: '4-5 times/week',
     desc: 'For consistent progress',
-    icon: 'timer',
+    icon: '⏱️',
   },
   {
     freq: '6+ times/week',
     desc: 'For elite performance',
-    icon: 'workspace_premium',
+    icon: '🏆',
   },
 ];
 
 const TrainingFrequencyScreen = () => {
-  const [selectedFreq, setSelectedFreq] = useState('2-3 times/week');
+  const [selectedFreq, setSelectedFreq] = useState('4-5 times/week');
 
   return (
-    <SafeAreaView className="flex-1 bg-background-dark">
-      <View className="flex-1 p-4">
-        <TouchableOpacity>
-            <Text className="text-white text-2xl">←</Text>
-        </TouchableOpacity>
+    <SafeAreaView className="flex-1 bg-background-light dark:bg-background-dark">
+      <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
+        <Header onBack={() => {}} />
 
-        <Text className="text-white tracking-tight text-3xl font-bold text-center pb-8 pt-6">How often will you train?</Text>
+        <View className="px-6">
+          <HeadingXL className="text-center mb-8">How often will you train?</HeadingXL>
 
-        <View className="flex flex-col gap-4">
-          {frequencies.map((item) => (
-            <TouchableOpacity
-              key={item.freq}
-              onPress={() => setSelectedFreq(item.freq)}
-              className={`flex-row items-center gap-4 rounded-lg border-2 p-5 cursor-pointer transition-all duration-200 ${
-                selectedFreq === item.freq ? 'border-primary' : 'border-solid border-[#3b5443]'
-              }`}
-            >
-              <Text className={`text-3xl ${selectedFreq === item.freq ? 'text-primary' : 'text-gray-400'}`}>{item.icon}</Text>
-              <View>
-                <Text className="text-white text-base font-medium">{item.freq}</Text>
-                <Text className="text-[#9db9a6] text-sm font-normal">{item.desc}</Text>
-              </View>
-            </TouchableOpacity>
-          ))}
-        </View>
-      </View>
-
-      <View className="sticky bottom-0 bg-background-dark pt-4 pb-6 px-4">
-        <View className="flex flex-col gap-2">
-          <Text className="text-white text-base font-medium">Step 5 of 8</Text>
-          <View className="rounded-full bg-[#3b5443] h-2">
-            <View className="h-2 rounded-full bg-primary" style={{ width: '62.5%' }}></View>
+          <View className="flex flex-col gap-3 mb-6">
+            {frequencies.map((item) => (
+              <SelectionCard
+                key={item.freq}
+                title={item.freq}
+                description={item.desc}
+                icon={<Text className="text-3xl">{item.icon}</Text>}
+                selected={selectedFreq === item.freq}
+                onPress={() => setSelectedFreq(item.freq)}
+              />
+            ))}
           </View>
         </View>
+      </ScrollView>
 
-        <TouchableOpacity className="mt-5 flex items-center justify-center rounded-full h-14 bg-primary">
-          <Text className="text-background-dark text-base font-bold">Continue</Text>
-        </TouchableOpacity>
+      <View className="bg-background-light dark:bg-background-dark px-6 py-4 border-t border-border-light dark:border-border-dark">
+        <ProgressBar currentStep={5} totalSteps={8} className="mb-4" showLabel={false} />
+        <Button variant="primary" size="lg" fullWidth onPress={() => {}}>
+          Continue
+        </Button>
       </View>
     </SafeAreaView>
   );

@@ -1,57 +1,106 @@
-import React from 'react';
-import { View, Text, SafeAreaView } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, SafeAreaView, ActivityIndicator } from 'react-native';
+import { DisplaySmall, BodyMedium } from '../components';
+
+const steps = [
+  { text: 'Analyzing your skill level', delay: 0 },
+  { text: 'Defining your performance goals', delay: 1000 },
+  { text: 'Curating personalized drills', delay: 2500 },
+  { text: 'Finalizing your weekly schedule', delay: 4000 },
+];
 
 const CreatingPlanScreen = () => {
-  const progress = 67;
+  const [progress, setProgress] = useState(0);
+  const [currentStep, setCurrentStep] = useState(0);
+
+  useEffect(() => {
+    // Simulate progress
+    const progressInterval = setInterval(() => {
+      setProgress((prev) => {
+        if (prev >= 100) {
+          clearInterval(progressInterval);
+          return 100;
+        }
+        return prev + 1;
+      });
+    }, 50);
+
+    // Update steps
+    steps.forEach((step, index) => {
+      setTimeout(() => {
+        setCurrentStep(index);
+      }, step.delay);
+    });
+
+    return () => clearInterval(progressInterval);
+  }, []);
 
   return (
-    <SafeAreaView className="flex-1 bg-background-dark">
-      <View className="relative z-10 flex flex-col items-center justify-between h-full p-6 sm:p-8">
-        {/* Spacer */}
-        <View className="flex-grow justify-center">
-          <View className="flex flex-col items-center text-center">
-            {/* Animated Icon Placeholder */}
-            <View className="mb-8">
-              <Text className="text-primary text-7xl">🧠</Text>
+    <SafeAreaView className="flex-1 bg-background-light dark:bg-background-dark">
+      <View className="flex-1 justify-between px-6 py-12">
+        <View className="flex-1 justify-center">
+          {/* Animated Icon */}
+          <View className="items-center mb-12">
+            <View className="w-32 h-32 items-center justify-center rounded-3xl bg-primary/10 mb-8">
+              <Text className="text-7xl">🧠</Text>
             </View>
 
-            {/* Headline */}
-            <Text className="text-white tracking-tight text-3xl sm:text-4xl font-bold leading-tight mb-12">
+            <DisplaySmall className="text-center mb-12">
               Creating your custom plan...
-            </Text>
+            </DisplaySmall>
 
-            {/* Checklists */}
-            <View className="w-full space-y-4 text-left max-w-sm">
-              <View className="flex-row items-center gap-x-4">
-                <Text className="text-primary text-xl">✓</Text>
-                <Text className="text-white/90 text-base">Analyzing your skill level</Text>
-              </View>
-              <View className="flex-row items-center gap-x-4">
-                <Text className="text-primary text-xl">✓</Text>
-                <Text className="text-white/90 text-base">Defining your performance goals</Text>
-              </View>
-              <View className="flex-row items-center gap-x-4">
-                 {/* Spinner Placeholder */}
-                <View className="w-5 h-5 border-2 border-white/50 border-t-white rounded-full animate-spin" />
-                <Text className="text-white text-base font-medium">Curating personalized drills</Text>
-              </View>
-              <View className="flex-row items-center gap-x-4 opacity-50">
-                <Text className="text-white/50 text-xl">⏳</Text>
-                <Text className="text-white/70 text-base">Finalizing your weekly schedule</Text>
-              </View>
+            {/* Progress Steps */}
+            <View className="w-full max-w-sm gap-5">
+              {steps.map((step, index) => {
+                const isCompleted = index < currentStep;
+                const isCurrent = index === currentStep;
+                const isPending = index > currentStep;
+
+                return (
+                  <View key={index} className="flex-row items-center gap-4">
+                    <View className="w-6 items-center justify-center">
+                      {isCompleted && (
+                        <View className="w-6 h-6 items-center justify-center rounded-full bg-primary">
+                          <Text className="text-white text-xs font-bold">✓</Text>
+                        </View>
+                      )}
+                      {isCurrent && (
+                        <ActivityIndicator size="small" color="#10B981" />
+                      )}
+                      {isPending && (
+                        <View className="w-6 h-6 items-center justify-center rounded-full border-2 border-border-light dark:border-border-dark">
+                          <Text className="text-text-tertiary-light dark:text-text-tertiary-dark text-xs">⏳</Text>
+                        </View>
+                      )}
+                    </View>
+                    <BodyMedium
+                      className={
+                        isCompleted || isCurrent
+                          ? 'text-text-primary-light dark:text-text-primary-dark'
+                          : 'text-text-tertiary-light dark:text-text-tertiary-dark'
+                      }
+                    >
+                      {step.text}
+                    </BodyMedium>
+                  </View>
+                );
+              })}
             </View>
           </View>
         </View>
 
-        {/* Progress Bar and Percentage */}
-        <View className="relative z-10 w-full max-w-md mx-auto pt-8">
-          <View className="flex flex-col gap-3">
-            <View className="flex items-center justify-center">
-              <Text className="text-white text-5xl font-bold tracking-tighter">{progress}%</Text>
-            </View>
-            <View className="bg-white/10 rounded-full h-2 mt-2">
-              <View className="h-2 rounded-full bg-primary" style={{ width: `${progress}%` }}></View>
-            </View>
+        {/* Progress Bar */}
+        <View className="w-full max-w-md mx-auto">
+          <View className="items-center mb-4">
+            <Text className="text-text-primary-light dark:text-text-primary-dark text-6xl font-bold tracking-tight">
+              {progress}%
+            </Text>
+          </View>
+          <View className="bg-surface-light dark:bg-surface-dark rounded-full h-3 overflow-hidden">
+            <View
+              className="h-3 rounded-full bg-primary transition-all"
+              style={{ width: `${progress}%` }}
+            />
           </View>
         </View>
       </View>

@@ -1,32 +1,48 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, ImageBackground, SafeAreaView } from 'react-native';
+import { View, TouchableOpacity, ImageBackground, SafeAreaView } from 'react-native';
+import { Button, HeadingXL, BodyMedium, BodySmall } from '../components';
 
 const WelcomeScreen = () => {
   return (
     <ImageBackground
       source={{ uri: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC9rMqA8Bf3S661FnB6DrXbmt3OEbEAJKwQYJ5Q2pupQ3SL1Hj3EE2LNwYLpQHciZPMg76PREqCRKH3hqZd8aIj-EUIDntJHauhLL57UMqFqMs5uezjvWwhp2L2kjhx9AgTLRLtnn-URXHA3v4mu051x27uJxScd9PZ_HPQkuxMT24j9ZCN6-nUpVgnU6kj0hZtujDFsB0LcHGZffctRP_wbSLuL23iWJqHF-w_SuhnatfFa3vNuD7WRRjyfOeOwIPtuIewwQ3FgMI' }}
       className="flex-1"
+      resizeMode="cover"
     >
-      <View className="flex-1 bg-black/50">
+      <View className="flex-1 bg-gradient-to-b from-black/40 via-black/50 to-black/70">
         <SafeAreaView className="flex-1">
           <View className="flex-1 flex-col">
-            <View className="flex-row justify-end p-4">
-              <TouchableOpacity>
-                <Text className="text-white text-base font-bold">Skip</Text>
+            {/* Header with Skip */}
+            <View className="flex-row justify-end px-6 pt-4">
+              <TouchableOpacity className="px-4 py-2 rounded-lg active:bg-white/10">
+                <BodyMedium className="text-white font-semibold">Skip</BodyMedium>
               </TouchableOpacity>
             </View>
 
-            <View className="flex-grow justify-end">
-              <View className="mx-4 mb-6 rounded-xl border border-white/10 bg-black/30 p-6 backdrop-blur-xl">
-                <Text className="text-white text-3xl font-bold text-center tracking-tight">Master Football Skills with AI</Text>
-                <Text className="text-white/80 text-base text-center pt-2 pb-6">Get instant feedback on your technique</Text>
+            {/* Content */}
+            <View className="flex-grow justify-end pb-8">
+              <View className="mx-6 mb-6 rounded-3xl border border-white/20 bg-black/40 p-8 backdrop-blur-xl shadow-2xl">
+                <HeadingXL className="text-white text-center mb-3">
+                  Master Football Skills with AI
+                </HeadingXL>
+                <BodyMedium className="text-white/90 text-center mb-8">
+                  Get instant feedback on your technique and accelerate your progress
+                </BodyMedium>
 
-                <TouchableOpacity className="bg-primary rounded-full h-12 justify-center items-center">
-                  <Text className="text-background-dark text-base font-bold">Start Your Journey</Text>
-                </TouchableOpacity>
+                <Button
+                  variant="primary"
+                  size="lg"
+                  fullWidth
+                  onPress={() => {}}
+                  className="mb-3"
+                >
+                  Start Your Journey
+                </Button>
 
-                <TouchableOpacity className="mt-4">
-                  <Text className="text-white text-base text-center underline">Sign In</Text>
+                <TouchableOpacity className="mt-2 py-3 active:opacity-70">
+                  <BodyMedium className="text-white text-center font-semibold">
+                    Already have an account? <BodyMedium className="text-primary">Sign In</BodyMedium>
+                  </BodyMedium>
                 </TouchableOpacity>
               </View>
             </View>

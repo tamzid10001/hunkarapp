@@ -1,57 +1,95 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
+import { Button, Header, ProgressBar, HeadingXL, BodySmall } from '../components';
 
 const goals = [
-  { name: 'Improve shooting', icon: 'adjust' },
-  { name: 'Better dribbling', icon: 'sports_soccer' },
-  { name: 'First touch', icon: 'directions_walk' },
-  { name: 'Passing accuracy', icon: 'multiple_stop' },
-  { name: 'Weak foot', icon: 'swap_horiz' },
-  { name: 'Speed', icon: 'bolt' },
+  { name: 'Improve shooting', icon: '🎯' },
+  { name: 'Better dribbling', icon: '⚽' },
+  { name: 'First touch', icon: '👟' },
+  { name: 'Passing accuracy', icon: '🎪' },
+  { name: 'Weak foot', icon: '👣' },
+  { name: 'Speed', icon: '⚡' },
 ];
 
 const GoalsSelectionScreen = () => {
-  // For now, we'll just display the layout. State management for selection will be added later.
+  const [selectedGoals, setSelectedGoals] = useState(['Improve shooting']);
+
+  const toggleGoal = (goalName: string) => {
+    setSelectedGoals((prev) =>
+      prev.includes(goalName)
+        ? prev.filter((g) => g !== goalName)
+        : [...prev, goalName]
+    );
+  };
+
   return (
-    <SafeAreaView className="flex-1 bg-background-dark text-white">
-      <ScrollView>
-        <View className="p-4">
-          <TouchableOpacity>
-            <Text className="text-white text-2xl">←</Text>
-          </TouchableOpacity>
-        </View>
+    <SafeAreaView className="flex-1 bg-background-light dark:bg-background-dark">
+      <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
+        <Header onBack={() => {}} />
 
-        <View className="px-4">
-          <View className="flex flex-col gap-3">
-            <Text className="text-white/80 text-base font-medium">Step 4 of 8</Text>
-            <View className="rounded-full bg-white/10 h-2">
-              <View className="h-2 rounded-full bg-primary" style={{ width: '50%' }} />
-            </View>
-          </View>
+        <View className="px-6">
+          <ProgressBar currentStep={4} totalSteps={8} className="mb-8" />
 
-          <Text className="text-white tracking-tight text-3xl font-bold pt-6 pb-1">What are your main goals?</Text>
-          <Text className="text-white/60 text-base font-normal pb-6">(Select all that apply)</Text>
+          <HeadingXL className="mb-2">What are your main goals?</HeadingXL>
+          <BodySmall className="mb-8">(Select all that apply)</BodySmall>
 
-          <View className="grid grid-cols-2 gap-4">
-            {goals.map((goal) => (
-              <TouchableOpacity
-                key={goal.name}
-                className="flex-1 gap-4 rounded-lg border-2 border-white/10 bg-white/5 p-4 justify-between"
-              >
-                <View className="flex-row items-center justify-between">
-                  <Text className="text-white text-2xl">{goal.icon}</Text>
-                  <View className="size-5 rounded-full border-2 border-white/30" />
-                </View>
-                <Text className="text-white text-base font-bold">{goal.name}</Text>
-              </TouchableOpacity>
-            ))}
+          <View className="flex-row flex-wrap gap-3 mb-6">
+            {goals.map((goal) => {
+              const isSelected = selectedGoals.includes(goal.name);
+              return (
+                <TouchableOpacity
+                  key={goal.name}
+                  onPress={() => toggleGoal(goal.name)}
+                  className={`flex-1 min-w-[45%] gap-3 rounded-xl border-2 p-4
+                    ${
+                      isSelected
+                        ? 'border-primary bg-primary/10'
+                        : 'border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark'
+                    }
+                  `}
+                >
+                  <View className="flex-row items-center justify-between">
+                    <Text className="text-3xl">{goal.icon}</Text>
+                    <View
+                      className={`size-6 rounded-full border-2 items-center justify-center
+                        ${
+                          isSelected
+                            ? 'border-primary bg-primary'
+                            : 'border-border-light dark:border-border-dark'
+                        }
+                      `}
+                    >
+                      {isSelected && <Text className="text-white text-xs font-bold">✓</Text>}
+                    </View>
+                  </View>
+                  <Text
+                    className={`text-body-md font-semibold
+                      ${
+                        isSelected
+                          ? 'text-primary'
+                          : 'text-text-primary-light dark:text-text-primary-dark'
+                      }
+                    `}
+                  >
+                    {goal.name}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
           </View>
         </View>
       </ScrollView>
-      <View className="sticky bottom-0 bg-background-dark/80 backdrop-blur-sm p-4 pt-8">
-        <TouchableOpacity className="w-full rounded-full bg-primary py-4 items-center">
-          <Text className="text-background-dark font-bold text-lg">Continue</Text>
-        </TouchableOpacity>
+
+      <View className="px-6 py-4 border-t border-border-light dark:border-border-dark">
+        <Button
+          variant="primary"
+          size="lg"
+          fullWidth
+          onPress={() => {}}
+          disabled={selectedGoals.length === 0}
+        >
+          Continue ({selectedGoals.length} selected)
+        </Button>
       </View>
     </SafeAreaView>
   );

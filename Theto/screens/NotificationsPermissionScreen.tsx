@@ -1,64 +1,88 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
+import { View, Text, SafeAreaView } from 'react-native';
+import { Button, HeadingXL, BodyMedium, BodySmall } from '../components';
 
-const NotificationPermissionScreen = () => {
+const benefits = [
+  {
+    title: 'Daily reminders',
+    description: 'Stay on track with your personalized training schedule',
+    icon: '📅',
+  },
+  {
+    title: 'Achievement celebrations',
+    description: 'Get notified when you hit new milestones',
+    icon: '🎯',
+  },
+  {
+    title: 'Progress updates',
+    description: 'Weekly summaries of your improvement',
+    icon: '📊',
+  },
+];
+
+const NotificationsPermissionScreen = () => {
   return (
     <SafeAreaView className="flex-1 bg-background-light dark:bg-background-dark">
-      <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-        <View className="relative flex min-h-screen w-full flex-col p-6">
-          {/* Progress Indicator */}
-          <View className="flex w-full flex-row items-center justify-center gap-2 py-5">
-            {[...Array(8)].map((_, i) => (
-              <View key={i} className={`h-1.5 w-1.5 rounded-full ${i === 5 ? 'bg-primary' : 'bg-primary/30'}`} />
-            ))}
-          </View>
+      <View className="flex-1 px-6">
+        {/* Progress Dots */}
+        <View className="flex flex-row items-center justify-center gap-2 py-6">
+          {[...Array(8)].map((_, i) => (
+            <View
+              key={i}
+              className={`h-2 w-2 rounded-full ${
+                i === 6 ? 'bg-primary w-6' : i < 6 ? 'bg-primary/40' : 'bg-border-light dark:bg-border-dark'
+              }`}
+            />
+          ))}
+        </View>
 
-          {/* Icon */}
-          <View className="flex justify-center py-8 items-center">
-            <View className="flex size-32 items-center justify-center rounded-full bg-primary/10">
-              <View className="flex size-24 items-center justify-center rounded-full bg-primary/20">
-                <Text className="text-primary text-6xl">!</Text>
-              </View>
+        {/* Icon */}
+        <View className="items-center py-8">
+          <View className="w-32 h-32 items-center justify-center rounded-3xl bg-primary/10">
+            <View className="w-24 h-24 items-center justify-center rounded-2xl bg-primary/20">
+              <Text className="text-6xl">🔔</Text>
             </View>
-          </View>
-
-          {/* Headline */}
-          <Text className="text-slate-900 dark:text-white tracking-tight text-3xl font-bold text-center pb-4 pt-6">
-            Never miss a training day
-          </Text>
-          <Text className="text-slate-600 dark:text-slate-400 text-base text-center px-4 pb-8">
-            Enable notifications to get the most out of your AI coach.
-          </Text>
-
-          {/* List Items */}
-          <View className="flex flex-col gap-3 pb-8">
-            <View className="flex-row items-center gap-4 rounded-lg bg-background-light dark:bg-zinc-900 p-4 shadow-md">
-              <View className="text-primary flex items-center justify-center rounded-lg bg-primary/10 shrink-0 size-12">
-                <Text>Icon</Text>
-              </View>
-              <View>
-                <Text className="text-slate-900 dark:text-white text-base font-medium">Daily reminders</Text>
-                <Text className="text-slate-500 dark:text-slate-400 text-sm">Stay on track with your personalized training schedule.</Text>
-              </View>
-            </View>
-            {/* ... other list items */}
-          </View>
-
-          <View className="flex-grow" />
-
-          {/* CTA */}
-          <View className="flex flex-col items-center gap-4 py-4">
-            <TouchableOpacity className="flex h-14 w-full items-center justify-center rounded-full bg-primary px-6">
-              <Text className="text-base font-bold text-background-dark">Enable Notifications</Text>
-            </TouchableOpacity>
-            <TouchableOpacity className="h-14 w-full rounded-full items-center justify-center">
-              <Text className="text-base font-medium text-slate-500 dark:text-slate-400">Maybe later</Text>
-            </TouchableOpacity>
           </View>
         </View>
-      </ScrollView>
+
+        {/* Headline */}
+        <HeadingXL className="text-center mb-3">Never miss a training day</HeadingXL>
+        <BodyMedium className="text-center px-4 mb-8 text-text-secondary-light dark:text-text-secondary-dark">
+          Enable notifications to get the most out of your AI coach
+        </BodyMedium>
+
+        {/* Benefits List */}
+        <View className="gap-3 mb-6">
+          {benefits.map((benefit, index) => (
+            <View
+              key={index}
+              className="flex-row items-start gap-4 rounded-xl bg-surface-light dark:bg-surface-dark p-4 border border-border-light dark:border-border-dark"
+            >
+              <View className="flex items-center justify-center rounded-xl bg-primary/10 shrink-0 size-12">
+                <Text className="text-2xl">{benefit.icon}</Text>
+              </View>
+              <View className="flex-1">
+                <BodyMedium className="font-semibold mb-1">{benefit.title}</BodyMedium>
+                <BodySmall className="text-text-secondary-light dark:text-text-secondary-dark">
+                  {benefit.description}
+                </BodySmall>
+              </View>
+            </View>
+          ))}
+        </View>
+      </View>
+
+      {/* CTA */}
+      <View className="px-6 pb-8 gap-3">
+        <Button variant="primary" size="lg" fullWidth onPress={() => {}}>
+          Enable Notifications
+        </Button>
+        <Button variant="ghost" size="lg" fullWidth onPress={() => {}}>
+          Maybe later
+        </Button>
+      </View>
     </SafeAreaView>
   );
 };
 
-export default NotificationPermissionScreen;
+export default NotificationsPermissionScreen;

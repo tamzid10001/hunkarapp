@@ -1,39 +1,55 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, SafeAreaView } from 'react-native';
+import { View, Text, SafeAreaView } from 'react-native';
+import { Button, HeadingXL, BodyMedium, BodySmall } from '../components';
 
 const features = [
-  { name: 'Record', description: 'Capture your technique', icon: 'videocam' },
-  { name: 'Progress', description: 'Track improvement', icon: 'analytics' },
-  { name: 'Settings', description: 'Customize experience', icon: 'settings' },
+  { name: 'Record', description: 'Capture your technique', icon: '📹' },
+  { name: 'Progress', description: 'Track improvement over time', icon: '📊' },
+  { name: 'Settings', description: 'Customize your experience', icon: '⚙️' },
 ];
 
 const SetupCompleteScreen = () => {
   return (
-    <SafeAreaView className="flex-1 bg-background-dark text-white">
-      <View className="flex-1 justify-center p-6">
-        <View className="text-center mb-10">
-          <Text className="text-3xl font-bold tracking-tight text-white text-center">You're all set!</Text>
+    <SafeAreaView className="flex-1 bg-background-light dark:bg-background-dark">
+      <View className="flex-1 justify-center px-6">
+        {/* Success Icon */}
+        <View className="items-center mb-8">
+          <View className="w-24 h-24 rounded-3xl bg-primary/10 items-center justify-center mb-6">
+            <Text className="text-6xl">🎉</Text>
+          </View>
+          <HeadingXL className="text-center mb-3">You're all set!</HeadingXL>
+          <BodyMedium className="text-center text-text-secondary-light dark:text-text-secondary-dark">
+            Your personalized training plan is ready
+          </BodyMedium>
         </View>
 
-        <View className="space-y-4">
+        {/* Feature Cards */}
+        <View className="gap-3 mb-8">
           {features.map((feature) => (
-            <View key={feature.name} className="flex-row items-center gap-4 rounded-lg bg-surface-dark p-4">
-              <View className="flex h-12 w-12 items-center justify-center rounded-full bg-black/20">
-                <Text className="text-primary text-2xl">{feature.icon}</Text>
+            <View
+              key={feature.name}
+              className="flex-row items-center gap-4 rounded-xl bg-surface-light dark:bg-surface-dark p-4 border border-border-light dark:border-border-dark"
+            >
+              <View className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
+                <Text className="text-3xl">{feature.icon}</Text>
               </View>
               <View className="flex-1">
-                <Text className="text-base font-bold text-white">{feature.name}</Text>
-                <Text className="text-sm text-white/70">{feature.description}</Text>
+                <Text className="text-body-md font-bold text-text-primary-light dark:text-text-primary-dark">
+                  {feature.name}
+                </Text>
+                <BodySmall className="text-text-secondary-light dark:text-text-secondary-dark">
+                  {feature.description}
+                </BodySmall>
               </View>
             </View>
           ))}
         </View>
       </View>
 
-      <View className="pb-4 pt-8 px-6">
-        <TouchableOpacity className="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-5 bg-primary">
-          <Text className="text-background-dark text-base font-bold">Enter Theto</Text>
-        </TouchableOpacity>
+      <View className="px-6 pb-8">
+        <Button variant="primary" size="lg" fullWidth onPress={() => {}}>
+          Start Training
+        </Button>
       </View>
     </SafeAreaView>
   );

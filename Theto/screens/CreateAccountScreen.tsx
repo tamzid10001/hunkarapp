@@ -1,60 +1,54 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
+import { Button, ProgressBar, HeadingXL, BodySmall } from '../components';
 
 const CreateAccountScreen = () => {
   return (
     <SafeAreaView className="flex-1 bg-background-light dark:bg-background-dark">
-      <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-        <View className="flex-1 justify-center">
+      <ScrollView contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
+        <View className="flex-1 justify-center px-6">
           {/* Progress Bar */}
-          <View className="p-4 w-full max-w-md mx-auto">
-            <Text className="text-[#1C1C1E] dark:text-gray-300 text-sm font-medium leading-normal mb-1">Step 8 of 8</Text>
-            <View className="rounded-full bg-[#E0E0E0] dark:bg-gray-700 h-1">
-              <View className="h-1 rounded-full bg-primary" style={{ width: '100%' }}></View>
-            </View>
+          <View className="w-full max-w-md mx-auto mb-8">
+            <ProgressBar currentStep={8} totalSteps={8} />
           </View>
 
           {/* Headline */}
-          <View className="px-4 text-center pb-6 pt-10">
-            <Text className="text-[#1C1C1E] dark:text-white tracking-tight text-3xl font-bold leading-tight">Create your account</Text>
-          </View>
+          <HeadingXL className="text-center mb-10">Create your account</HeadingXL>
 
           {/* Social Sign-in Buttons */}
-          <View className="flex-1 gap-4 max-w-md mx-auto w-full items-stretch px-4 py-3">
-            <TouchableOpacity className="flex-row min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-14 px-5 bg-black text-white text-base font-bold w-full gap-2">
-              {/* Apple Icon Placeholder */}
-              <View className="w-5 h-5 bg-white rounded-sm" />
-              <Text className="text-white font-bold">Sign in with Apple</Text>
+          <View className="gap-3 max-w-md mx-auto w-full mb-6">
+            <TouchableOpacity className="flex-row items-center justify-center rounded-xl h-14 px-5 bg-black dark:bg-white active:opacity-80 gap-3">
+              <Text className="text-2xl">🍎</Text>
+              <Text className="text-white dark:text-black font-bold text-body-md">Continue with Apple</Text>
             </TouchableOpacity>
-            <TouchableOpacity className="flex-row min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-14 px-5 bg-white dark:bg-gray-200 text-[#1C1C1E] text-base font-bold w-full gap-2 border border-[#E0E0E0]">
-              {/* Google Icon Placeholder */}
-              <View className="w-5 h-5 bg-red-500 rounded-full" />
-              <Text className="text-[#1C1C1E] font-bold">Sign in with Google</Text>
+            <TouchableOpacity className="flex-row items-center justify-center rounded-xl h-14 px-5 bg-white dark:bg-surface-dark-elevated border-2 border-border-light dark:border-border-dark active:opacity-80 gap-3">
+              <Text className="text-2xl">🌐</Text>
+              <Text className="text-text-primary-light dark:text-text-primary-dark font-bold text-body-md">Continue with Google</Text>
             </TouchableOpacity>
           </View>
 
           {/* Divider */}
-          <View className="px-4 text-center py-3 flex-row items-center max-w-md mx-auto w-full">
-            <View className="flex-grow border-t border-[#E0E0E0] dark:border-gray-700" />
-            <Text className="text-[#8A8A8E] dark:text-gray-400 text-sm font-normal leading-normal px-4">OR</Text>
-            <View className="flex-grow border-t border-[#E0E0E0] dark:border-gray-700" />
+          <View className="flex-row items-center max-w-md mx-auto w-full my-6">
+            <View className="flex-grow border-t border-border-light dark:border-border-dark" />
+            <BodySmall className="px-4">OR</BodySmall>
+            <View className="flex-grow border-t border-border-light dark:border-border-dark" />
           </View>
 
           {/* Sign up with Email */}
-          <View className="px-4 text-center py-3">
-            <TouchableOpacity>
-              <Text className="text-[#1C1C1E] dark:text-white text-base font-bold leading-normal underline">Sign up with Email</Text>
-            </TouchableOpacity>
+          <View className="max-w-md mx-auto w-full mb-6">
+            <Button variant="outline" size="lg" fullWidth onPress={() => {}}>
+              Sign up with Email
+            </Button>
           </View>
         </View>
 
         {/* Footer */}
-        <View className="px-4 pb-8 pt-4 text-center">
-          <Text className="text-[#8A8A8E] dark:text-gray-400 text-xs font-normal leading-relaxed max-w-xs mx-auto">
+        <View className="px-6 pb-8 pt-4">
+          <BodySmall className="text-center max-w-xs mx-auto leading-relaxed">
             By creating an account, you agree to our{' '}
-            <Text className="font-medium text-[#1C1C1E] dark:text-gray-300 underline">Terms of Service</Text> and{' '}
-            <Text className="font-medium text-[#1C1C1E] dark:text-gray-300 underline">Privacy Policy</Text>.
-          </Text>
+            <Text className="font-semibold underline">Terms of Service</Text> and{' '}
+            <Text className="font-semibold underline">Privacy Policy</Text>.
+          </BodySmall>
         </View>
       </ScrollView>
     </SafeAreaView>
